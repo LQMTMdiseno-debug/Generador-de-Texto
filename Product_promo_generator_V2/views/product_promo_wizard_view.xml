@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <record id="view_product_promo_wizard_form" model="ir.ui.view">
+        <field name="name">product.promo.wizard.form</field>
+        <field name="model">product.promo.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generador de Texto">
+                <sheet>
+                    <group>
+                        <group string="Selección de Precios">
+                            <field name="promo_config_ids" widget="many2many_checkboxes" nolabel="1"/>
+                        </group>
+                        <group string="Mensajes">
+                            <field name="promo_header"/>
+                            <field name="promo_footer"/>
+                        </group>
+                    </group>
+                    
+                    <group string="Productos Seleccionados">
+                         <field name="product_ids" widget="many2many_tags" options="{'no_create': True}" nolabel="1"/>
+                    </group>
+
+                    <separator string="Vista Previa"/>
+                    <div class="text-muted mb-2">
+                        Haz clic abajo, selecciona todo (CTRL+A) y copia (CTRL+C).
+                    </div>
+                    
+                    <field name="text_output" 
+                           widget="text" 
+                           options="{'rows': 20}"
+                           style="font-family: 'Courier New', monospace; width: 100%; font-size: 14px;" 
+                           nolabel="1"/>
+                </sheet>
+                <footer>
+                    <button string="Cerrar" class="btn-primary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_generate_promo_text" model="ir.actions.act_window">
+        <field name="name">Generar Texto WhatsApp</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">product.promo.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="product.model_product_template"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+</odoo>
